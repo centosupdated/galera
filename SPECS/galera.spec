@@ -1,6 +1,6 @@
 Name:           galera
-Version:        25.3.23
-Release:        5%{?dist}
+Version:        25.3.26
+Release:        1%{?dist}
 Summary:        Synchronous multi-master wsrep provider (replication engine)
 
 License:        GPLv2
@@ -38,12 +38,29 @@ replication engine see http://www.codership.com.
 %patch0 -p1
 
 %build
-CPPFLAGS="%{optflags}"
+%{set_build_flags}
+
+# FTBFS with the GLIBCXX_ASSERTIONS; #1546787
 CPPFLAGS=`echo $CPPFLAGS| sed -e "s|-Wp,-D_GLIBCXX_ASSERTIONS||g" `
-export CPPFLAGS
+CFLAGS=`echo $CFLAGS| sed -e "s|-Wp,-D_GLIBCXX_ASSERTIONS||g" `
+CXXFLAGS=`echo $CXXFLAGS| sed -e "s|-Wp,-D_GLIBCXX_ASSERTIONS||g" `
+export CPPFLAGS CFLAGS CXXFLAGS
 
+# Print help:
+#   scons-3 --help
+#   scons-3 -H
+
+# Possibly usefull arguments:
+#   --debug=findlibs
+#   --debug=stacktrace
+#   --warn=all
+#   debug=0
+
+%if %_arch == i686 || %_arch == i386
 scons-3 %{?_smp_mflags} strict_build_flags=0
-
+%else
+scons-3 %{?_smp_mflags} strict_build_flags=1
+%endif
 
 %install
 install -D -m 644 %{SOURCE1} %{buildroot}%{_unitdir}/garbd.service
@@ -89,6 +106,11 @@ install -D -m 644 scripts/packages/README-MySQL %{buildroot}%{_docdir}/galera/RE
 
 
 %changelog
+* Thu Jul 18 2019 Michal Schorm <mschorm@redhat.com> - 25.3.26-1
+- Rebase to 25.3.26
+  Resolves: #1687879
+  Resolves: #1657220
+
 * Mon Jul 16 2018 Honza Horak <hhorak@redhat.com> - 25.3.23-5
 - Require asio also on rhel
 
