@@ -1,5 +1,5 @@
 Name:           galera
-Version:        25.3.31
+Version:        25.3.32
 Release:        1%{?dist}
 Summary:        Synchronous multi-master wsrep provider (replication engine)
 
@@ -99,6 +99,9 @@ install -D -m 644 scripts/packages/README-MySQL %{buildroot}%{_docdir}/galera/RE
 
 
 %changelog
+* Tue Mar 23 2021 Michal Schorm <mschorm@redhat.com> - 25.3.32-1
+- Rebase to 25.3.32
+
 * Tue Nov 10 2020 Michal Schorm <mschorm@redhat.com> - 25.3.31-1
 - Rebase to 25.3.31
   Resolves: #1731289, #1856812
