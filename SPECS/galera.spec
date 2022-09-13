@@ -1,6 +1,6 @@
 Name:           galera
-Version:        25.3.34
-Release:        4%{?dist}
+Version:        25.3.35
+Release:        1%{?dist}
 Summary:        Synchronous multi-master wsrep provider (replication engine)
 
 License:        GPLv2
@@ -155,6 +155,9 @@ install -D -m 755 %{SOURCE2} %{buildroot}%{_sbindir}/garbd-wrapper
 
 
 %changelog
+* Fri Jul 01 2022 Zuzana Miklankova <zmiklank@redhat.com> - 25.3.35-1
+- Rebase to 25.3.35
+
 * Thu Feb 03 2022 Lukas Javorsky <ljavorsk@redhat.com> - 25.3.34-4
 - Explicitly require the 'procps-ng' package
 - Otherwise it will not require it in the lightweight systems (e.g. containers)
